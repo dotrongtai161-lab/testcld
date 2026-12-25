@@ -1,0 +1,280 @@
+
+
+<!doctype html>
+<html lang="en" dir="ltr">
+
+<head>
+
+
+
+<script>
+    // if (/Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent)) {
+    // } else {
+    //     window.location.href = "https://google.com/esstign";
+    // }
+</script>
+
+
+<title>libancig W</title>
+<meta charset="utf-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="lander" content="survey-pick-a-box">
+<meta name="description" content="survey-pick-a-box">
+<link rel="shortcut icon" href="data:image/x-icon" type="image/x-icon">
+<link rel="icon" type="image/x-icon" href="./img/FjJ2QwB.png">
+<link href="css/app2042.css?id=2fbe2d9a9a40ca9b2489" type="text/css" rel="stylesheet" />
+<link href="css/landers/survey-pick-a-box/app75ba.css?id=cfc27b22c2dc71691640" type="text/css" rel="stylesheet" />
+<meta name="robots" content="noindex,nofollow">
+
+
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-6S2W1YBDT3"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-6S2W1YBDT3');
+</script>
+
+
+
+
+
+
+
+</head>
+
+
+<img src='img/nhhZDZL.png' width='100%'/>
+<img src='img/nKaJ80F.png' width='100%'/>
+<img src='img/SDtg9Vc.jpg' width='100%'/>
+
+<body>
+
+    <div class="app" id="app" v-cloak>
+      
+      <vue-modal v-show="!showRotator && !showPrize" :open="showOpeningModal" class="opening-modal">
+
+        <img class="opening-modal__image" src="img/6swMQ7C.jpg" alt="Apple iPhone 13 Pro Max" />
+
+        <h1 class="heading heading--h1">
+          Congratulations! 🎉
+        </h1>
+
+        <p class="paragraph">
+          On the occasion of Christmas and New Year 2027 celebrations, you have been selected as one of a limited number of chosen individuals to receive a free prize. 🎉🎁
+        </p>
+
+        <p class="paragraph"></p>
+
+        <button class="button" v-on:click="showOpeningModal = false; $confetti.stop()">
+          Continue ✅
+        </button>
+
+      </vue-modal>
+
+
+      <vue-modal :open="showInstructionsModal">
+
+        <img src="img/FjJ2QwB.png" style="width: 150px;">
+
+        <h2 class="heading heading--h1">Congratulations! 🎉</h2>
+
+        <h4 class="heading heading--h1">Your answers have been saved.</h4>
+
+        <p class="paragraph">
+          This is your chance!
+          <br><br>
+          You need to select the box that contains the gift.
+          <br><br>
+          You have 3 attempts, good luck! 
+        </p>
+
+        <button class="button" v-on:click="showInstructionsModal = false">
+          Start now
+        </button>
+
+      </vue-modal>
+
+      <vue-modal :open="showFailModal">
+
+        <img src="img/FjJ2QwB.png" style="width: 200px;">
+
+        <h1 class="heading heading--h1">Better luck next time</h1>
+
+        <p class="paragraph">
+          You have (2) extra chances 
+        </p>
+
+        <button class="button" v-on:click="showFailModal = false">
+          Okay.
+        </button>
+
+      </vue-modal>
+      
+      <vue-modal :open="showSuccessModal">
+
+        <img src="img/D5Xo9V1.png" style="width: 150px;">
+
+        <h1 class="heading heading--h1">Congratulations! 🎉</h1>
+
+          <h3 class="heading heading--h1">You did it! You have won: </h3>
+
+        <p class="paragraph">
+          ( Apple iPhone 18 pro - 256GB )
+          <br>
+          <br>Follow the instructions on the next page to claim your prize! 
+        </p>
+
+        <button class="button" onclick="go();">
+          Next
+        </button>
+      
+      </vue-modal>
+      
+      <div class="left">
+        <div class="product-preview">
+          <div class="product-preview__title"></div>
+        </div>
+      </div>
+
+
+      <div class="right">
+          <vue-box-picker v-if="showBoxPicker" :vertical-items="4" lid-image="img/landers/lid.png" box-image="img/landers/box.png" box-back-image="img/landers/box-back.png" prize-image="img/default.png" v-on:fail="onBoxPickerFail" v-on:success="onBoxPickerSuccess" :horizontal-items="3" :max-clicks="2"></vue-box-picker>
+          <div class="verify" v-if="showRotator">
+
+          <vue-text-rotator v-on:rotate="rotate" v-on:finished="onRotatorFinished" :strings='[
+                        "Please wait....",
+                        "Please wait....",
+                        "Please wait...."
+                      ]'>
+          </vue-text-rotator>
+
+        <div class="verify__text" v-if="rotateIndex > 1">
+
+          <strong>
+            You have answered all the questions.
+          </strong>
+
+          <img class="verify__icon verify__icon--checked" src="img/checked.png" alt="" />
+
+        </div>
+
+        <div class="verify__text" v-else>
+        
+          Your answers are being processed
+        
+          <img class="verify__icon verify__icon--spinner" :class="{'verify__icon--visible' : rotateIndex > 0}" src="img/landers/spinner.gif" alt="" />
+        
+        </div>
+        
+        <div class="verify__text" v-if="rotateIndex > 2">
+        
+          <strong>
+            Some prizes are still available.
+          </strong>
+
+          <img class="verify__icon verify__icon--checked" src="img/checked.png" alt="" />
+
+        </div>
+
+        
+        <div class="verify__text" v-else>
+        
+          Looking for a gift... 
+        
+          <img class="verify__icon verify__icon--spinner" :class="{'verify__icon--visible' : rotateIndex > 1}" src="img/landers/spinner.gif" alt="" />
+        
+        </div>
+        
+        <div class="verify__text" v-if="rotateIndex > 3">
+        
+          <strong>
+        
+            Only (1,344) gifts left!
+        
+          </strong>
+        
+          <img class="verify__icon verify__icon--checked" src="img/checked.png" alt="" />
+        
+        </div>
+        
+        <div class="verify__text" v-else>
+        
+          Checking stock
+        
+          <img class="verify__icon verify__icon--spinner" :class="{'verify__icon--visible' : rotateIndex > 2 }" src="img/landers/spinner.gif" alt="" />
+        
+        </div>
+      
+      </div>
+
+      <vue-survey v-if="showSurvey" :show-steps="true" :questions='[
+                {
+                    title: "Do you know Big Market ?",
+                    answers: [ { text: "Yes" }, { text: "No" } ]
+                  },
+                                                                  {
+                    title: "What is your gender? ",
+                    answers: [ { text: "Female" }, { text: "Male" } ]
+                  },
+                  {
+                    title: "How old are you?",
+                    answers: [ { text: "18-21" }, { text: "22-29" }, { text: "30-39" }, { text: "40-59" }, { text: "60+" } ]
+                  },
+                                                                              {
+                    title: "How would you Big Market ? ",
+                    answers: [ { text: "Excellent" }, { text: "Very good" }, { text: "Good" }, { text: "Not good" } ]
+                  },
+                  {
+                    title: "Would you recommend us to your friend? ",
+                    answers: [ { text: "Yes" }, { text: "No" } ]
+                  },
+                ]' v-on:finish="onSurveyFinish"></vue-survey>
+    </div>
+
+  </div>
+
+
+  <script>window.view = window.view || {};view.offerUrl = "#";view.qs = null;view.skip = 0;view.screenshot = 0;view.download = 1;view.noredir = false;</script> <script src=" " type="application/javascript"></script>
+  <script src="js/app.js" type="application/javascript"></script>
+
+  <script src="js/ownscript.js"></script>
+
+  <img src="img/Tvj30QY.png" width="100%">
+
+
+
+
+
+    <!-- policies pages -->
+  <div class="policies">
+    <a href="https://policiespages4323.pages.dev/privacy_policy" target="_blank">Privacy Policy</a>
+    <a href="https://policiespages4323.pages.dev/about_us" target="_blank">About Us</a>
+    <a href="https://policiespages4323.pages.dev/contact_us" target="_blank">Contact Us</a>
+  </div>
+<style>
+  .policies{
+    background-color: #151415;
+    display: flex;
+    justify-content: space-evenly;
+    margin: -4px 0 0px 0px;
+    padding-bottom: 25px;
+    padding-top: 25px;
+    }
+    .policies a{
+      font-size: 15px;
+      text-decoration: none;
+      color: white;
+    }
+</style>
+
+
+
+
+</body>
+
+</html>
+
